@@ -41,3 +41,4 @@ The handler above could be added to the Server hierarchy using this code
 Server.getInstance().hierachy.Hierachy.Add(new SampleServerPacketHandler());
 ```
 - `hierachy.Hierachy` is a list, you can work with it as such adding and removing packet handlers
+- In this example Server could be replaced with Client to do the same thing for a client
