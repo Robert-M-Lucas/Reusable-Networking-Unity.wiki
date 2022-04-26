@@ -1,0 +1,45 @@
+# Client and Server
+## Common Information
+The Client and Server are both 'Singletons'. This means that only one instance of them can exist and these instances can be accessed from anywhere without holding a reference.
+
+### getInstance()
+To get an instance use the `getInstance()` method
+```C#
+Client.getInstance()
+Server.getInstance()
+```
+***Don't store references to these, always use ***`getInstance()`
+
+The `getInstance()` method takes an optional boolean argument. Set this to true if you are expecting a new instance to be created. E.g. **DO** use ```Server.getInstance(true)``` when you want to start the Server. **DON'T** use ```Server.getInstance(true)``` when accessing the Server during a game as you could accidental create a server when you don't want one.
+
+Both the Client and the Server have a `bool has_instance` attribute.
+
+### Starting the Server/Client
+To start the Server use this:
+```C#
+Server.getInstance().Start()
+```
+To start the Client use this:
+```C#
+Client.getInstance().Connect(string IP, string Password="", string Name="")
+```
+- The password is set by the Server, see the Server section further down this page. If no password is set leave it blank.
+- The Name is you're Client's name. This doesn't have to be unique as the Server assigns unique IDs to each player.
+- The IP shouldn't contain the port, e.g. `127.0.0.1`
+
+The Server has an `is_running` attribute and the client has a `connected` attribute.
+
+### Stopping the Server/Client
+`NetworkController.Shutdown()` shuts both down. See the Setup page for more details
+
+You can use `Server.getInstance().Stop()` or `Client.getInstace().Stop()`. To get a new Client or Server use `.getInstace(true)`
+
+## Server
+### Sending a message
+To send a message use `SendMessage(int ID, byte[] message, bool require_response = false)`
+- The ID is the player ID
+- See the example below for how to get the message byte[]
+- *Require response is currently unused so leave it blank or as false*
+
+## Client
+
