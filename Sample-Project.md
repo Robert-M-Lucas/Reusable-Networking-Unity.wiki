@@ -1,0 +1,2 @@
+# Sample Project
+The sample project shows how this library can be practically used. To use it you need to run that scene twice on your local machine. First click 'Server' on **one** of the clients. Then click 'Client 1' on one client and 'Client 0' on the other. Control the cubes with W, A, S, D, Space and Shift and see it move on the other screen. With some simple tweaks you could allow the user to enter the server IP themselves and mave it work remotely.
