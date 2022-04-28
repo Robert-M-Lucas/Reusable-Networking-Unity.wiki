@@ -35,6 +35,14 @@ The Server has an `is_running` attribute and the client has a `connected` attrib
 You can use `Server.getInstance().Stop()` or `Client.getInstace().Stop()`. To get a new Client or Server use `.getInstace(true)`
 
 ## Server
+### Setting the password
+Either of the following work for setting a password:
+```C#
+Server.getInstance().Start(password);
+Server.getInstance().password = password;
+```
+Don't set the password argument or leave it as an empty string to set no password
+
 ### Sending a message
 To send a message use `SendMessage(int ID, byte[] message, bool require_response = false)`
 - The ID is the player ID
