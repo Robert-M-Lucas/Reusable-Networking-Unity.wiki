@@ -24,7 +24,7 @@ To start the Client use this:
 Client.getInstance().Connect(string IP, string Password="", string Name="")
 ```
 - The password is set by the Server, see the Server section further down this page. If no password is set leave it blank.
-- The Name is you're Client's name. This doesn't have to be unique as the Server assigns unique IDs to each player.
+- The Name is your Client's name. This doesn't have to be unique as the Server assigns unique IDs to each player.
 - The IP shouldn't contain the port, e.g. `127.0.0.1`
 
 The Server has an `is_running` attribute and the client has a `connected` attribute.
