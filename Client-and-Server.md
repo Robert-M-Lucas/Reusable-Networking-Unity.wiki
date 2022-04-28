@@ -2,6 +2,8 @@
 ## Common Information
 The Client and Server are both 'Singletons'. This means that only one instance of them can exist and these instances can be accessed from anywhere without holding a reference.
 
+The Client and Server both use extensive logging. See the Logging page for more information.
+
 ### getInstance()
 To get an instance use the `getInstance()` method
 ```C#
@@ -44,10 +46,67 @@ Server.getInstance().password = password;
 Don't set the password argument or leave it as an empty string to set no password
 
 ### Sending a message
-To send a message use `SendMessage(int ID, byte[] message, bool require_response = false)`
+To send a message use 
+```C#
+Server.getInstance().SendMessage(int ID, byte[] message, bool require_response = false)
+```
 - The ID is the player ID
 - See the example below for how to get the message byte[]
 - *Require response is currently unused so leave it blank or as false*
 
-## Client
+Example:
+```C#
+Server.getInstance().SendMessage(playerID, ServerOtherClientInfoPacket.Build(0, playerAbout.ID, playerAbout.Name));
+```
 
+### Kicking a player from the Server
+Use:
+```C#
+Server.getInstance().RemovePlayer(int playerID);
+```
+To remove a player from the server.
+
+### Actions
+Set these to make actions occur when something happens.
+```C#
+Server.getInstance().Action = () => {/* code on event */};
+
+// Useful for showing Server information on screen
+ServerInfoUpdateAction() // Run when the Server.ServerInfo updates (see Logging for more information)
+AcceptClientUpdateAction() // Run when the accept client thread logs something (Server.AcceptClientThreadInfo)
+RecieveUpdateAction() // Run when the receive thread logs something (Server.RecieveThreadInfo)
+SendUpdateAction() // Run when the send thread logs something (Server.SendThreadInfo)
+
+OnPlayerJoinAction()
+OnPlayerLeaveAction()
+```
+
+## Client
+### Sending a message
+To send a message use 
+```C#
+Client.getInstance().SendMessage(byte[] message, bool require_response = false)
+```
+- The ID is the player ID
+- See the example below for how to get the message byte[]
+- *Require response is currently unused so leave it blank or as false*
+
+Example:
+```C#
+Client.getInstance().SendMessage(ClientPingPacket.Build(0));
+```
+### Actions
+Set these to make actions occur when something happens.
+```C#
+Server.getInstance().Action = () => {/* code on event */};
+
+// Useful for showing Server information on screen
+ClientInfoUpdateAction() // Run when the Client.ClientInfo updates (see Logging for more information)
+ConnectUpdateAction() // Run when the connect thread logs something (Client.ConnectThreadInfo)
+RecieveUpdateAction() // Run when the receive thread logs something (Client.RecieveThreadInfo)
+SendUpdateAction() // Run when the send thread logs something (Client.SendThreadInfo)
+
+DisconnectAction() // Run on local Client disconnect
+OnPlayerUpdateAction() // Run when new information is received about a player
+OnPlayerDisconnectAction() // Run when a Client disconnects from the server
+```
